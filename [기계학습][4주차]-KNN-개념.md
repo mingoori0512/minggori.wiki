@@ -73,7 +73,7 @@ _-i번째 관측치와 j번째 관측치의 거리로 Minkowski 거리를 이용
 ->Locality Sensitive Hashing, Network based Indexer, Optimized product quantization
 
 # KNN의 적용
-##기계 학습의 일반적인 실습 순서
+## 기계 학습의 일반적인 실습 순서
 -데이터셋 불러오기
 
 ->seaborn 라이브러리 사용, 유명한 데이터 셋 대부분 지원(예: Iris)
@@ -94,7 +94,7 @@ _-i번째 관측치와 j번째 관측치의 거리로 Minkowski 거리를 이용
 
 ->confusion matrix로 확인
 
-##Iris 데이터셋이란?
+## Iris 데이터셋이란?
 -데이터명: IRIS(아이리스, 붓꽃 데이터)
 
 -레코드수: 150개(N)

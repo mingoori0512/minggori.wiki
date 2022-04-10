@@ -17,11 +17,24 @@ os.environ["PYTHONHASHSEED"] = str(seed)`
 
 ### Description
 1. Data
+Pregnancies : 임신 횟수
+Glucose : 글루코오스(탄수화물 화합물)
+BloodPressure : 혈압
+SkinThickness : 피부 두께
+Insulin : 인슐린 수치
+BMI : BMI 지수
+DiabetesPedigreeFunction : 가족력
+Age : 나이
+Diabetes : 당뇨병이면 1, 당뇨병이아니면 0
 
 2. File
+data.csv : 당뇨병 데이터 + 당뇨병 보유 여부(0 or 1)
+X_test.csv : 당뇨병 보유 여부외에는 train 데이터와 동일
+submit.csv : submission 파일의 예시
+
 ### Data Loading
 
 ### Data Modeling
-# Fitting
-# Submission
+ 1. Fitting
+ 2. Submission
 

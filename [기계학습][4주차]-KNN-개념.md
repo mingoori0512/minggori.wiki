@@ -110,6 +110,87 @@ _-i번째 관측치와 j번째 관측치의 거리로 Minkowski 거리를 이용
 import seaborn as sns
 iris = sns.load_dataset('iris') #iris라는 변수명으로 Iris data를 download함.
 print(iris.head())
-
 ```
 
+```
+print(iris.shape)
+
+X = iris.drop('species', axis=1) # 'species'열을 drop하고 input X를 정의함.
+print(X.shape)
+
+y = iris['species']
+```
+
+## 카테고리의 실수화
+### sklearn.preprocessing.LabelEncoder
+-Encode target labels with value between 0 and n_classes-1.
+
+-This transformer should be used to encode target values, i.e. y, and not the input X.
+
+```
+from sklearn import preprocessing # LabelEncoder() method를 불러옴
+le = preprocessing.LabelEncoder() # 인스턴스 생성
+import numpy as np
+y = le.fit_transform(iris['species'].values) # species 열의 문자열을 categorical 값으로 전환
+print("species labels: ", np.unique(y)) # 중복되는 y 값을 하나로 정리하여 print
+```
+
+-[주의] DictVectorize 클래스 vs LabelEncoder 클래스
+
+-> One-hot encoding vs 범주형 라벨
+
+## 데이터 분할
+-데이터 분할이란?
+
+학습 데이터(train)와 시험 데이터(test)가 서로 겹치지 않도록 나누는 것
+
+-데이터 분할의 목적
+
+학습데이터로 자료를 학습시키고 학습에 전혀 사용하지 않은 시험데이터에 적용하여 학습 결과의 일반화(generalization)가 가능한지 알아보기 위함
+
+-모델이 과적합되었다면, validation셋으로 검증시 예측율이나 오차율이 떨어지는 현상을 확인할 수 있으며, 이런 현상이 나타나면 학습을 종료
+
+```
+from sklearn.model_selection import train_test_split # Scikit-Learn의 model_selection library를 train_test_split로 명명
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42, stratify=y)
+print(X_train.shape)
+print(X_test.shape)
+print(y_train.shape)
+print(y_test.shape)
+```
+-train_test_split() 함수의 인자 설명
+
+옵션값 설명
+-`test_size`: 테스트 셋 구성의 비율을 나타냅니다. train_size의 옵션과 반대 관계에 있는 옵션 값이며, 주로 test_size를 지정해 줍니다. 0.2는 전체 데이터 셋의 20%를 test(validation)셋으로 지정하겠다는 의미입니다. default 값은 0.25입니다.
+
+-`shuffle`: defalut=True입니다. split을 해주기 이전에 섞을건지 여부입니다. 보통은 default 값으로 놔둡니다.
+
+> -`stratify`: default=None입니다. classification을 다룰 때 매우 중요한 옵션값입니다. stratify 값을 target으로 지정해주면 각각의 class 비율(ration)를 train/validation에 유지해 줍니다. (한 쪽으로 쏠려서 분배되는 것을 방지합니다.) 만약 이 옵션을 지정해 주지 않고 classification 문제를 다룬다면, 성능의 차이가 많이 날 수 있습니다.
+
+-`random_state`: 세트를 섞을 때 해당 int 값을 보고 섞으며, 하이퍼파라미터를 튜닝시 이 값을 고정해두고 튜닝해야 매번 데이터셋이 변경되는 것을 방지할 수 있습니다.
+
+## 모형 추정 및 사례중심 학습
+
+```
+# KNN의 적용
+from sklearn.neighbors import KNeighborsClassifier # KNN 불러오기
+knn = KNeighborsClassifier(n_neighbors=5, p=2) # 5개의 인접한 이웃, 거리측정기준: 유클리드
+# knn.fit(X_train_std, y_train) 
+knn.fit(X_train, y_train) # 모델 fitting 과정
+```
+
+## 결과 분석
+
+```
+# y_train_pred.predict(X_train_std) # train data의 y값 예측치
+y_train_pred = knn.predict(X_train) # train data의 y값 예측치
+# y_test_pred = knn.predict(X_test_std) # 모델을 적용한 test data의 y값 예측치
+y_test_pred = knn.predict(X_test)
+print('Misclassified training sampels: %d' %(y_train!=y_train_pred).sum()) # 오분류 데이터 갯수 확인
+print('Misclassified test samples: %d' %(y_test!=y_test_pred).sum()) # 오분류 데이터 갯수 확인
+```
+
+```
+from sklearn.metrics import accuracy_score # 정확도 계산을 위한 모듈 import
+print(accuracy_score(y_test, y_test_pred)) # 45개 
+```

@@ -106,8 +106,7 @@ _-i번째 관측치와 j번째 관측치의 거리로 Minkowski 거리를 이용
 -필드의 이해: 총 6개의 데이터로 구성되어 있음.caseno는 단지 순서를 표시하므로 분석에서 제외. 2번째부터 5번째의 4개의 필드는 입력 변수(X)로 사용되고, 맨 아래의 Species 속성이 목표, 종속 변수(Y)로 사용된다. 
 
 ## Iris 데이터셋 불러오기
-`import seaborn as sns
-
-iris = sns.load_dataset('iris')
-
-print(iris.head())`
+```import seaborn as sns
+```iris = sns.load_dataset('iris') #iris라는 변수명으로 Iris data를 download함.
+print(iris.head())
+```

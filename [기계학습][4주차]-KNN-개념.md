@@ -192,5 +192,47 @@ print('Misclassified test samples: %d' %(y_test!=y_test_pred).sum()) # 오분류
 
 ```
 from sklearn.metrics import accuracy_score # 정확도 계산을 위한 모듈 import
-print(accuracy_score(y_test, y_test_pred)) # 45개 
+print(accuracy_score(y_test, y_test_pred)) # 45개 test sample 중 42개가 정확하게 분류됨.
 ```
+
+-성능 평가
+-> 분류 문제는 회귀 분석과 달리 다양한 성능 평가 기준(metric)이 필요함
+
+->평가 방법마다 장단점이 존재함
+
+-싸이킷런에서 제공하는 분류 성능 평가 방법
+
+-confusion_matrix(y_true, y_pred)
+
+-accuracy_score(y_true, y_pred)
+
+-혼합 행렬(confusion matrix): 타겟의 원래 클래스와 모형이 예측한 클래스와 일치하는지는 갯수로 센 결과를 표로 나타낸 것
+```
+from sklearn.metrics import confusion_matrix # 오분류표 작성을 위한 모듈 import
+conf = confusion_matrix(y_test, y_test_pred) # 대각원소가 각각 setosa, versicolor, virginica를 정확하게 분류한 갯수
+print(conf)
+```
+
+##(옵션) 입력데이터의 표준화
+-표준화
+
+->특정 자료의 측정 단위(Scaling)에 의해 영향 받지 않도록 하는 과정
+
+->싸이킷런의 StandardScaler 클래스를 호출하여 사용
+
+->시험 데이터(test data)의 표준화는 학습 데이터(train data)에서 구한 특성 변수의 평균과 표준편차를 이용함
+
+->표준화로 인해 데이터의 분포인 통계적 특성이 깨지면 머신러닝의 학습 저하를 가져옴
+
+```
+from sklearn.preprocessing import StandardScaler
+sc = StandardScaler()
+sc.fit(X_train)
+X_train_std = sc.transform(X_train) # training data의 표준화
+X_test_std = sc.transform(X_test) # test data의 표준화
+
+# 표준화된 data의 확인
+print(X_train.head())
+X_train_std[1:5,]
+```
+

@@ -235,4 +235,26 @@ X_test_std = sc.transform(X_test) # test data의 표준화
 print(X_train.head())
 X_train_std[1:5,]
 ```
+```
+# KNN의 적용
+from sklearn.neighbors import KNeighborsClassifier # KNN 불러오기
+knn = KNeighborsClassifier(n_neighbors=5, p=2) # 5개의 인접한 이웃, 거리측정기준: 유클리드
+knn.fit(X_train_std, y_train) 
+# knn.fit(X_train, y_train) # 모델 fitting 과정
+```
+
+```y_train_pred = knn.predict(X_train_std) # train data의 y값 예측치
+# y_train_pred = knn.predict(X_train) # train data의 y값 예측치
+y_test_pred = knn.predict(X_test_std) # 모델을 적용한 test data의 y값 예측치
+# y_test_pred = knn.predict(X_test)
+print('Misclassified training sampels: %d' %(y_train!=y_train_pred).sum()) # 오분류 데이터 갯수 확인
+print('Misclassified test samples: %d' %(y_test!=y_test_pred).sum()) # 오분류 데이터 갯수 확인
+```
+
+```
+from sklearn.metrics import accuracy_score #정확도 계산을 위한 모듈 import
+print(accuracy_score(y_test, y_test_pred))
+```
+
+-표준화로 인해 정확도가 떨어진 사례
 

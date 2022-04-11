@@ -30,9 +30,15 @@ pandas, matplotlib, numpy, sklearn 의 API reference 부분 켜두기
 
 4. (옵션) 입력데이터의 표준화
 
-* 모형 추정 혹은 사례중심학습
+5. 모형 추정 혹은 사례중심학습
 
-5. 결과 분석
+<중간고사 범위: KNN(KNeighborsClassifier & KNeighborsRegressor: 레이블로 분류하는 것이 아니라 실제 점수를 예측), 
+
+Logistic Regression, 
+
+판별 분석LDA&mna로 다른 것들이 쓰임 QDA
+Discriminant Analysis
+6. 결과 분석
 
 * confusion matrix로 확인
 

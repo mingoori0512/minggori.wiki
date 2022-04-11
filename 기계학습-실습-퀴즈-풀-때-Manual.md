@@ -15,6 +15,25 @@ pandas, matplotlib, numpy, sklearn 의 API reference 부분 켜두기
 **3. 기계학습 문제 풀기**
 * Kaggle의 'Code' 부분 들어가서 'New Notebook' 누르기
 
-**4. **
+**4. 기계학습의 일반적인 실습 순서**
+1. 데이터셋 불러오기
+
+* seaborn 라이브러리 사용, 유명한 데이터 셋 대부분 지원(예: Iris)
+
+2. 데이터셋 카테고리의 실수화
+
+* setosa, versicolor, virginica -> "0", "1", "2"
+
+3. 데이터 분할
+
+* 학습데이터와 테스트 데이터로 나누기
+
+4. (옵션) 입력데이터의 표준화
+
+* 모형 추정 혹은 사례중심학습
+
+5. 결과 분석
+
+* confusion matrix로 확인
 
 

@@ -233,5 +233,17 @@ xi-1 xi yi
 
 * Most common tag bigrams in Penn Treebank training("data set")
 
+* 확률을 미리 계산해 두는 것
+
+## Generative(데이터 생성) vs. Discriminative models(y=f(x) 구별하는 softmax 선을 구하는 것)
+
+* Generative models specify a joint distribution over the labels and the data. With this you could generate(HMM, GAN, Naive Bayes Model) new data
+
+P(x,y) = P(y)P(x|y)
+
+* Discriminative models specify the conditional distribution of the label y give the data x. These models focus on how to discriminate between the classes(Logistic Regression, RNN(softmax를 사용하는...))
+
+P(y|x)
+
 
 

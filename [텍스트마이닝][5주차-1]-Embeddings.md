@@ -138,7 +138,7 @@ What about the future context?
 
 ex. Word2Vec, 단어에 대한 문맥(순서 고려 X) 단어 자체만 embedding으로 사용
 
-2. 큰 모텔 <Contextualized word representations=Language Model>
+2. 큰 모델 <Contextualized word representations=Language Model>
 
 등장: 2018~2019년도
 

@@ -67,6 +67,8 @@ Calculate the derivative(유도체, 파생물) of some loss function with respec
 
 ## Activation functions
 
+보충: 입력 신호의 총합을 출력신호로 변환하는 함수를 일반적으로 Activation Function이라고 한다. 
+
 : 앞에서의 input*weight 주어진 신호를 다음 레이어로 보낼지 말지 결정하는 역할
 
 sigmoid(Z) = 1 / 1+exp(-Z)
